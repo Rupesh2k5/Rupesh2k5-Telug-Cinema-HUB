@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Telugu Cinema Heroines</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/jpg" href="images.jpg">
+  <style>
+    body { background: linear-gradient(180deg, #0b0f1a, #020409); color: #fff; min-height: 100vh; }
+    .back-link { display: inline-block; margin: 20px 30px; padding: 10px 20px; background: gold; color: #000; text-decoration: none; border-radius: 20px; font-weight: bold; }
+    .back-link:hover { background: #fff; }
+  </style>
+</head>
+<body>
+  <a href="index.html" class="back-link">← Back to Home</a>
+  <h1>Famous Telugu Heroines</h1>
+  <div class="loading">Loading Heroines...</div>
+  <div class="search-wrapper">
+    <input 
+      type="text" 
+      id="pageSearch" 
+      placeholder="Search..."
+      autocomplete="off"
+    >
+    <div id="searchSuggestions" class="suggestions-box"></div>
+  </div>
+
+  <p id="noResults" class="no-results" style="display:none;">
+    🚫 No Results Found
+  </p>
+  <div id="heroines-list" class="hero-grid"></div>
+
+  <script>
+    const API_BASE = '/api/tmdb';    
+    const heroines = [
+      { id: 1166378, name: "Savitri" },
+      { id: 1034831, name: "Jamuna" },
+      { id: 109549, name: "Sridevi" },
+      { id: 581669, name: "Anjali Devi"},
+      { id: 238016, name: "Jayaprada" },
+      { id: 584418, name: "Jayasudha" },
+      { id: 584349, name: "Radha" },
+      { id: 540530, name: "Bhanupriya" },
+      { id: 141701, name: "Ramya Krishnan" },
+      { id: 549602, name: "Meena" },
+      { id: 237709, name: "Rambha" },
+      { id: 584838, name: "Indraja" },
+      { id: 584259, name: "VijayaShanthi" },
+      { id: 288587, name: "Soundarya" },
+      { id: 141705, name: "Simran" },
+      { id: 88167, name: "Anushka Shetty" },
+      { id: 85721, name: "Tamannaah Bhatia" },
+      { id: 113809, name: "Kajal Aggarwal" },
+      { id: 672620, name: "Arthi Agarwal" },
+      { id: 225312, name: "Samantha Ruth Prabhu" },
+      { id: 225388, name: "Nithya Menen" },
+      { id: 1470724, name: "Anupama Paremeswaran" },
+      { id: 1135119, name: "Lavanya Tripathi" },
+      { id: 557451, name: "Swathi Reddy" },
+      { id: 145628, name: "Shriya Saran" },
+      { id: 85883, name: "Shruthi Hassan" },
+      { id: 87358, name: "Genelia D'Souza" },
+      { id: 116925, name: "Trisha Krishnan" },
+      { id: 237967, name: "Hansika Motwani"},
+      { id: 237040, name: "Ileana D'Cruz" },
+      { id: 120429, name: "Bhumika Chawla" },
+      { id: 1107197, name: "Priya Mani" },
+      { id: 123068, name: "Anjali" },
+      { id: 1210037, name: "Raashi Khanna" },
+      { id: 1473119, name: "Sai Pallavi" },
+      { id: 1752056, name: "Rashmika Mandanna" },
+      { id: 2243286, name: "Priyanka Mohan" },
+      { id: 1295762, name: "Keerthy Suresh" },
+      { id: 1725208, name: "Samyuktha" },
+      { id: 584595, name: "Pragya Jaiswal" },
+      { id: 1608576, name: "Rithu Varma" },
+      { id: 2504878, name: "Meenakshi Chaudhary" },
+      { id: 1143308, name: "Rakul Preet Singh" },
+      { id: 587753, name: "Pooja Hegde" },
+      { id: 1201819, name: "Eesha Rebba" },
+      { id: 1766034, name: "Mrunal Thakur" },
+      { id: 1670039, name: "Varsha Bollamma" },
+      { id: 2476557, name: "Sreeleela" },
+      { id: 2182257, name: "Srinidhi Shetty" },
+      { id: 1974970, name: "Janhvi Kapoor" },
+      { id: 1559686, name: "Nabha Netesh" },
+      { id: 2997847, name: "Faria Abdullah" },
+      { id: 2994460, name: "Vaishnavi Chaitanya" },
+      { id: 1114583, name: "Aishwarya Rajesh" },
+      { id: 1830991, name: "Nidhi Agarwal" },
+      { id: 544896, name: "Krithi Shetty" },
+      { id: 3727737, name: "Kavya Kalyanram" },
+      { id: 1142829, name: "Nivetha Thomas" },
+      { id: 2994489, name: "Ketika Sharma" }
+    ];
+
+    const container = document.getElementById("heroines-list");
+
+    async function loadHeroines() {
+      for (const h of heroines) {
+        try {
+          const res = await fetch(`${API_BASE}?endpoint=person/${h.id}`)
+          const data = await res.json();
+          const imageUrl = data.profile_path 
+            ? `https://image.tmdb.org/t/p/w200${data.profile_path}` 
+            : "https://via.placeholder.com/200x300?text=No+Image";
+
+          const div = document.createElement("div");
+          div.className = "hero-card";
+          div.innerHTML = `<img src="${imageUrl}" alt="${h.name}"><h3>${h.name}</h3>`;
+          div.onclick = () => { window.location.href = `movies.html?personId=${h.id}&type=heroine`; };
+          container.appendChild(div);
+        } catch (err) {
+          console.error("Error fetching data for", h.name, err);
+        }
+      }
+      document.querySelector('.loading').style.display = 'none';
+    }
+
+    loadHeroines();
+    const searchInput = document.getElementById("pageSearch");
+    const suggestionsBox = document.getElementById("searchSuggestions");
+    const noResults = document.getElementById("noResults");
+
+    function getPageItems() {
+      return Array.from(document.querySelectorAll(".hero-card, .movie-card"));
+    }
+
+    function filterItems(value) {
+      const items = getPageItems();
+      let matchCount = 0;
+
+      items.forEach(card => {
+        const title = card.querySelector("h3")?.innerText.toLowerCase();
+        if (!title) return;
+
+        if (title.includes(value)) {
+          card.style.display = "block";
+          matchCount++;
+        } else {
+          card.style.display = "none";
+        }
+      });
+
+      noResults.style.display = matchCount === 0 ? "block" : "none";
+    }
+
+    function showSuggestions(value) {
+      suggestionsBox.innerHTML = "";
+      if (!value) {
+        suggestionsBox.style.display = "none";
+        return;
+      }
+
+      const items = getPageItems();
+      const matches = [];
+
+      items.forEach(card => {
+        const title = card.querySelector("h3")?.innerText;
+        if (title && title.toLowerCase().includes(value)) {
+          matches.push(title);
+        }
+      });
+
+      if (matches.length === 0) {
+        suggestionsBox.style.display = "none";
+        return;
+      }
+
+      matches.forEach(text => {
+        const div = document.createElement("div");
+        div.className = "suggestion-item";
+
+        const regex = new RegExp(`(${value})`, "gi");
+        div.innerHTML = text.replace(regex, `<span class="highlight">$1</span>`);
+
+        div.onclick = () => {
+          searchInput.value = text;
+          suggestionsBox.style.display = "none";
+          filterItems(text.toLowerCase());
+        };
+
+        suggestionsBox.appendChild(div);
+      });
+
+      suggestionsBox.style.display = "block";
+    }
+
+    searchInput.addEventListener("input", e => {
+      const value = e.target.value.toLowerCase().trim();
+
+      showSuggestions(value);
+      filterItems(value);
+    });
+
+    document.addEventListener("click", e => {
+      if (!e.target.closest(".search-wrapper")) {
+        suggestionsBox.style.display = "none";
+      }
+    });
+  </script>
+</body>
+</html>
